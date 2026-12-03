@@ -7,6 +7,11 @@ import { AppService } from './app.service.js';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
+  @Get('health')
+  health() {
+    return { status: 'ok' };
+  }
+
   @ApiOperation({ summary: 'Verifica se a API está no ar' })
   @Get()
   getHello(): string {

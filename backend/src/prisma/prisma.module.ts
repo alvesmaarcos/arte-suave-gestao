@@ -6,8 +6,9 @@ import { PrismaClient } from '../generated/prisma/client.js';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleDestroy {
   constructor(config: ConfigService) {
+    const connectionString = config.get<string>('database.url');
     super({
-      adapter: new PrismaPg({
+      adapter: new PrismaPg(connectionString ? { connectionString } : {
         host: config.get<string>('database.host'),
         port: config.get<number>('database.port'),
         user: config.get<string>('database.user'),

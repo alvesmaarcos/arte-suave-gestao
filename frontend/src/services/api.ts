@@ -16,9 +16,10 @@ async function request<T>(
   path: string,
   options: RequestInit = {},
   token?: string,
+  timeoutMs = 15000,
 ): Promise<T> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(API_URL + path, {
       ...options,
@@ -56,6 +57,27 @@ async function request<T>(
   } finally {
     clearTimeout(timeout);
   }
+}
+
+export async function waitForApi(): Promise<void> {
+  const deadline = Date.now() + 90000;
+  while (Date.now() < deadline) {
+    try {
+      const health = await request<{ status: string }>(
+        "/health", {}, undefined, Math.min(10000, deadline - Date.now()),
+      );
+      if (health?.status === "ok") return;
+    } catch (error) {
+      if (!(error instanceof ApiError) || (error.status > 0 && error.status < 500)) {
+        throw error;
+      }
+    }
+    const remaining = deadline - Date.now();
+    if (remaining > 0) {
+      await new Promise((resolve) => setTimeout(resolve, Math.min(2000, remaining)));
+    }
+  }
+  throw new ApiError("O servidor demorou para responder. Tente novamente em instantes.", 0);
 }
 
 export const api = {

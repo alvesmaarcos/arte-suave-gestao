@@ -9,6 +9,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "br.com.artesuave.gestao",
       "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": [

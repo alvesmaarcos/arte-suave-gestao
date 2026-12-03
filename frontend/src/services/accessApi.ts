@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api, waitForApi } from "./api";
 import type {
   Account,
   Event,
@@ -21,11 +21,13 @@ const targetPath = (target: ProfileTarget) =>
     : "athlete/" + encodeURIComponent(target.athleteId!);
 
 export const accessApi = {
-  login: (email: string, password: string) =>
-    api.post<{ accessToken: string }>("/auth/login", {
+  login: async (email: string, password: string) => {
+    await waitForApi();
+    return api.post<{ accessToken: string }>("/auth/login", {
       email: email.trim().toLowerCase(),
       password,
-    }),
+    });
+  },
   state: (token: string) => api.get<AccessState>("/access/state", token),
   saveProfile: (token: string, input: ProfileInput, target?: ProfileTarget) => {
     const body = {

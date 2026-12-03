@@ -6,7 +6,8 @@ try {
 } catch {}
 
 const env = process.env;
-const url = `postgresql://${encodeURIComponent(env.DATABASE_USER ?? 'postgres')}:${encodeURIComponent(env.DATABASE_PASSWORD ?? '')}@${env.DATABASE_HOST ?? 'localhost'}:${env.DATABASE_PORT ?? '5432'}/${env.DATABASE_NAME ?? 'arte_suave_gestao'}`;
+const localUrl = `postgresql://${encodeURIComponent(env.DATABASE_USER ?? 'postgres')}:${encodeURIComponent(env.DATABASE_PASSWORD ?? '')}@${env.DATABASE_HOST ?? 'localhost'}:${env.DATABASE_PORT ?? '5432'}/${env.DATABASE_NAME ?? 'arte_suave_gestao'}`;
+const url = env.DATABASE_URL_UNPOOLED || env.DATABASE_URL || localUrl;
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
