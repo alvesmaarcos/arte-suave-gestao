@@ -2,7 +2,7 @@
   "expo": {
     "name": "Arte Suave Gestão",
     "slug": "arte-suave-gestao",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
@@ -10,6 +10,7 @@
     },
     "android": {
       "package": "br.com.artesuave.gestao",
+      "versionCode": 2,
       "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": [
