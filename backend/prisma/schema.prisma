@@ -1,7 +1,6 @@
 generator client {
   provider        = "prisma-client"
   output          = "../src/generated/prisma"
-  previewFeatures = ["partialIndexes"]
   moduleFormat    = "esm"
 }
 
@@ -20,7 +19,7 @@ model User {
   createdAt     DateTime  @default(now()) @db.Timestamp(6)
   updatedAt     DateTime  @default(now()) @updatedAt @db.Timestamp(6)
   deletedAt     DateTime? @db.Timestamp(6)
-  isSuperAdmin  Boolean   @unique(map: "UQ_users_single_superadmin", where: raw("(\"isSuperAdmin\" = true)")) @default(false)
+  isSuperAdmin  Boolean   @default(false)
   tokenVersion  Int       @default(0)
   contactEmails Json      @default("[]")
   phones        Json      @default("[]")

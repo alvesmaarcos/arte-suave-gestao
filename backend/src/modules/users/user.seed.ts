@@ -17,10 +17,6 @@ export class UsersSeed implements OnApplicationBootstrap {
       this.logger.warn('SUPERADMIN_EMAIL não definido. Nenhuma conta privilegiada será provisionada.');
       return;
     }
-    const current = await this.prisma.user.findFirst({ where: { isSuperAdmin: true } });
-    if (current && current.email !== email) {
-      throw new Error(`Já existe um superadmin (${current.email}). Só é permitido um; ajuste SUPERADMIN_EMAIL.`);
-    }
     const existing = await this.prisma.user.findUnique({ where: { email } });
     if (existing) {
       if (existing.deletedAt || !existing.isActive || existing.role !== Role.ADMINISTRADOR) {
